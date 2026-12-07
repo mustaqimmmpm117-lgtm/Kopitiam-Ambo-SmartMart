@@ -15,3 +15,6 @@ Sistem pesanan pantas (*Quick-Order*) digital untuk operasi F&B (**Kopitiam Ambo
 ## Akaun Demo
 * **Operator**: `operator@smartmart.com` | Kata laluan: `operator123`
 * **Customer**: `ali@smartmart.com` | Kata laluan: `customer123`
+
+---
+*Disahkan melalui GitHub Actions CI/CD & Branch Protection Ruleset.*
