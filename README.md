@@ -1,20 +1,42 @@
-﻿# KOPITIAM AMBO (SmartMart Quick-Order System)
+﻿# KOPITIAM AMBO (Quick-Order System)
 
-Sistem pesanan pantas (*Quick-Order*) digital untuk operasi F&B (**Kopitiam Ambo**) menggunakan seni bina **3-Tier Containerized Microservices** (Flutter Mobile App, Node.js Express REST API, dan PostgreSQL Database).
-
-## Ciri-Ciri Utama
-* **Log Masuk & Daftar Customer (`AuthPage`)**: Pelanggan boleh mendaftar akaun baharu (*Sign Up*) atau log masuk terus ke menu pesanan, manakala operator dihalakan ke panel pengurusan inventori.
-* **Paparan Pelanggan**: Katalog menu bergambar, carian, penapis kategori (*All, Food, Drinks, Snacks*), troli dengan *pickup time*, dan perlindungan *Sold-Out Race Condition* (`SELECT ... FOR UPDATE`).
-* **Panel Operator**: Tambah/tolak stok (`+` / `-`), ubah harga, tambah menu baharu, dan kemaskini status pesanan (`Pending` -> `Preparing` -> `Ready` -> `Completed`).
-
-## Cara Menjalankan Projek
-1. Salin tetapan persekitaran: `cp .env.example .env`
-2. Jalankan backend & database: `docker compose up -d --build`
-3. Jalankan Flutter: `cd frontend && flutter pub get && flutter run`
-
-## Akaun Demo
-* **Operator**: `operator@smartmart.com` | Kata laluan: `operator123`
-* **Customer**: `ali@smartmart.com` | Kata laluan: `customer123`
+A digital **Quick-Order** system designed for F&B operations (**Kopitiam Ambo**), built using a **3-Tier Containerized Microservices** architecture (Flutter Mobile App, Node.js Express REST API, and PostgreSQL Database).
 
 ---
-*Disahkan melalui GitHub Actions CI/CD & Branch Protection Ruleset.*
+
+## 1. Key Features
+
+### A. Role-Based Authentication (`AuthPage`)
+* **Login & Customer Registration**: New customers can create an account (*Sign Up*) or log in directly to the ordering menu, while store operators are routed straight to the inventory management panel.
+
+### B. Customer View
+* **Visual Menu Catalog**: Displays menu items with images, pricing, real-time stock status, instant search, and category filtering (*All, Food, Drinks, Snacks*).
+* **Cart & Pickup Scheduling**: Allows customers to adjust item quantities and specify a pickup time (`HH:MM`) to minimize counter congestion.
+* **Sold-Out Race Condition Prevention**: Implements PostgreSQL row-level locking (`BEGIN ... SELECT ... FOR UPDATE ... COMMIT`) so concurrent orders cannot oversell available stock.
+
+### C. Store Operator Panel
+* **Inventory & Pricing Control**: Quickly increment or decrement stock (`+` / `-`), update item prices, edit image URLs, or toggle *Sold Out* status.
+* **Add New Menu Items**: Dedicated form to add new food, drinks, or snacks to the live catalog.
+* **Order Status Management**: Updates customer order progression (`Pending` -> `Preparing` -> `Ready` -> `Completed`).
+
+---
+
+## 2. Technology Stack & DevOps Architecture
+* **Frontend**: Flutter (Dart, Material 3, HTTP REST Client)
+* **Backend**: Node.js 20, Express.js, `pg` (PostgreSQL Pool), Jest & ESLint
+* **Database**: PostgreSQL 16 (Alpine) with persistent named volume (`smartmart_pgdata`) and automated schema initialization (`database/init.sql`)
+* **Containerization**: Multi-stage `Dockerfile` (running as non-root `node` user) & `docker-compose.yml` with service `healthcheck` and `depends_on`
+* **CI/CD & Registry**: GitHub Actions (`npm run lint`, `npm test`, `docker build` pushed to **GHCR**, `flutter analyze`, `flutter test`, and mobile build artifact upload)
+
+---
+
+## 3. Running the Project Locally
+
+### Prerequisites
+* Docker Desktop (running)
+* Flutter SDK with Android Emulator or Google Chrome
+
+### Step 1: Configure Environment Variables
+Copy `.env.example` to `.env` in the project root directory:
+```bash
+cp .env.example .env
